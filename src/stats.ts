@@ -1,4 +1,4 @@
-interface Stats {
+export interface Stats {
     bat: number;
     bat_raw: number;
     type: number;

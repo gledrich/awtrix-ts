@@ -6,13 +6,27 @@
     "type": "git",
     "url": "git+https://github.com/gledrich/awtrix-ts.git"
   },
-  "main": "api.ts",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src/**/*.d.ts"
+],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
   "devDependencies": {
     "eslint": "^9.39.2",
-    "eslint-config": "github:7digital/eslint-config"
-  },
-  "dependencies": {
-    "@types/node": "^25.0.3"
+    "eslint-config": "github:7digital/eslint-config",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.9.3"
   }
 }

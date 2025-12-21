@@ -1,9 +1,8 @@
-interface MoodlightKelvin {
+export interface MoodlightKelvin {
   brightness: number;
   kelvin: number;
 }
-
-interface MoodlightColor {
+export interface MoodlightColor {
   brightness: number;
   color: string;
 }

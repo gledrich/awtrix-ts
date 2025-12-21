@@ -1,10 +1,10 @@
 import { setTimeout } from 'node:timers/promises';
-import * as interaction from './interaction.ts';
-import * as transitions from './transitions.ts';
-import * as indicators from './indicators.ts';
-import * as settings from './settings.ts';
-import './stats.d.ts';
-import './moodlight.d.ts';
+import * as interaction from './interaction.js';
+import * as transitions from './transitions.js';
+import * as indicators from './indicators.js';
+import * as settings from './settings.js';
+import * as stats from './stats.js';
+import * as moodlight from './moodlight.js';
 
 class Awtrix {
     #bootTime = 15 * 1000;
@@ -89,7 +89,7 @@ class Awtrix {
         return this.get('screen');
     }
 
-    async stats(): Promise<Stats> {
+    async stats(): Promise<stats.Stats> {
         return this.get('stats');
     }
 
@@ -125,7 +125,7 @@ class Awtrix {
         await this.post('indicator' + indicator);
     }
 
-    async moodlight(setting: MoodlightColor | MoodlightKelvin): Promise<void> {
+    async moodlight(setting: moodlight.MoodlightColor | moodlight.MoodlightKelvin): Promise<void> {
         await this.post('moodlight', setting);
     }
 

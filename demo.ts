@@ -1,5 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
-import { Awtrix } from './api.ts';
+import { Awtrix } from './dist/index.js';
 
 const clockUrl = 'http://SOME_IP_ADDRESS'; // Replace with your Awtrix clock IP address
 

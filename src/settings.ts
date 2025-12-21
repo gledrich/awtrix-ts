@@ -1,8 +1,8 @@
-import * as transitions from './transitions.ts';
+import * as transitions from './transitions.js';
 
 export interface SettingsPayload {
   ATIME?: number; // Duration an app is displayed in seconds.
-  TEFF?: number; // Choose between app transition effects.
+  TEFF?: typeof transitions.Transition; // Choose between app transition effects.
   TSPEED?: number; // Time taken for the transition to the next app in milliseconds.
   TCOL?: string | number[]; // Global text color.
   TMODE?: number; // Changes the time app style.
@@ -41,7 +41,7 @@ export interface SettingsPayload {
 
 export interface Settings {
   appTime?: number;
-  transitionEffect?: transitions.Transitions;
+  transitionEffect?: typeof transitions.Transition;
   transitionSpeed?: number;
   globalTextColor?: string | number[];
   timeAppStyle?: number;
