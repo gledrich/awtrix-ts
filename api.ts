@@ -1,8 +1,9 @@
 import { setTimeout } from 'node:timers/promises';
-import './stats.d.ts';
 import * as interaction from './interaction.ts';
 import * as transitions from './transitions.ts';
 import * as indicators from './indicators.ts';
+import './stats.d.ts';
+import './moodlight.d.ts';
 
 class Awtrix {
     #bootTime = 15 * 1000;
@@ -94,16 +95,6 @@ class Awtrix {
             ...(data ? { body: JSON.stringify(data) } : {}),
         });
     }
-}
-
-interface MoodlightKelvin {
-    brightness: number;
-    kelvin: number;
-}
-
-interface MoodlightColor {
-    brightness: number;
-    color: string;
 }
 
 export { Awtrix };
