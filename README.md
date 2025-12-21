@@ -272,7 +272,3 @@ await clock.notify({
 
 - All API calls are asynchronous and return Promises.
 - The class exposes enums for transitions, indicators, and effects for convenience.
-
-```
-
-```
