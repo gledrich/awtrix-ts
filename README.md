@@ -9,7 +9,7 @@ The `Awtrix` class provides a TypeScript interface for interacting with the Awtr
 ### Usage
 
 ```typescript
-import { Awtrix } from './api.ts';
+import { Awtrix } from 'awtrix-ts';
 
 const awtrix = new Awtrix(new URL('http://your-awtrix-device-ip'));
 
