@@ -72,7 +72,7 @@ class Awtrix {
         return data;
     }
 
-    async post(endpoint: string, data?: Record<string, unknown> | interaction.Interaction | MoodlightColor | MoodlightKelvin): Promise<void> {
+    async post(endpoint: string, data?: object): Promise<void> {
         await fetch(`${this.url}/${endpoint}`, {
             method: 'POST',
             headers: {
