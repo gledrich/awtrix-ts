@@ -39,20 +39,8 @@ await clock.notify({
 
 await setTimeout(20000);
 
-// Display progress bar
-for (let i = 0; i <= 100; i++) {
-  if (i % 5 === 0) {
-    await clock.notify({
-      text: `${i}%`,
-      progress: i,
-      duration: 1
-    });
-    await setTimeout(500);
-  }
-}
-
-// Create a custom app
-await clock.createApp('demoApp', {
+// Create/update a custom app
+await clock.app('demoApp', {
   text: 'This is a custom app!',
   icon: '1000',
   repeat: 5,
@@ -63,3 +51,29 @@ await clock.createApp('demoApp', {
 
 // Launch the custom app
 await clock.launchApp('demoApp');
+
+await setTimeout(20000);
+
+// Display progress bar
+for (let i = 0; i <= 100; i++) {
+  if (i % 5 === 0) {
+    await clock.app('Progress', {
+      text: `${i}%`,
+      progress: i,
+      duration: 1,
+    });
+
+    if (i === 0) {
+      await clock.launchApp('Progress');
+    }
+
+    if (i === 100) {
+      await clock.app('Progress', {
+        text: `Done!`,
+        color: [0, 255, 0],
+      });
+    }
+
+    await setTimeout(500);
+  }
+}
