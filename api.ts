@@ -11,42 +11,22 @@ class Awtrix {
     }
 
     async power(power: boolean): Promise<void> {
-        await fetch(`${this.url}/power`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ power }),
-        });
+        await this.post('power', { power });
     }
 
     async sleep(time: number): Promise<void> {
         await Promise.all([
-            await fetch(`${this.url}/sleep`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ sleep: time }),
-            }),
+            await this.post('sleep', { sleep: time }),
             await setTimeout((time * 1000) + this.#bootTime)
         ]);
     }
 
     async getScreen(): Promise<string> {
-        const response = await fetch(`${this.url}/screen`, {
-            method: 'GET',
-        });
-        const data: string = await response.text();
-        return data;
+        return this.get('screen');
     }
 
     async stats(): Promise<Stats> {
-        const response = await fetch(`${this.url}/stats`, {
-            method: 'GET',
-        });
-        const data: Stats = await response.json();
-        return data;
+        return this.get('stats');
     }
 
     async notify(notification: interaction.Interaction): Promise<void> {
@@ -66,6 +46,22 @@ class Awtrix {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(app),
+        });
+    }
+
+    async get(endpoint: string): Promise<any> {
+        const response = await fetch(`${this.url}/${endpoint}`);
+        const data: any = await response.json();
+        return data;
+    }
+
+    async post(endpoint: string, data: Record<string, unknown>): Promise<void> {
+        await fetch(`${this.url}/${endpoint}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
         });
     }
 }
