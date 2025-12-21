@@ -77,6 +77,10 @@ class Awtrix {
         } as settings.SettingsPayload);
     }
 
+    async resetDefaultSettings(): Promise<void> {
+        await this.post('resetSettings');
+    }
+
     async screen(): Promise<string> {
         return this.get('screen');
     }

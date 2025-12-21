@@ -56,6 +56,14 @@ await clock.settings({
 });
 ```
 
+#### resetDefaultSettings()
+
+Resets the device settings back to default.
+
+```typescript
+await clock.resetDefaultSettings();
+```
+
 #### screen()
 
 Get the current screen content.
