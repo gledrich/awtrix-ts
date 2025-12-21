@@ -1,6 +1,8 @@
 export interface IndicatorPayload {
-  color: string | number[];
   position: Indicators;
+  color: string | number[];
+  blink?: number; // interval in ms
+  fade?: number; // duration in ms
 }
 
 const Indicator = {

@@ -21,7 +21,9 @@ await clock.sleep(5);
 // Set/clear indicators
 await clock.setIndicator({
   color: [255, 0, 0],
-  position: clock.Indicators.UpperRight
+  position: clock.Indicators.UpperRight,
+  // blink: 500, // blink every 500ms
+  // fade: 1000, // fade in duration 1000ms
 });
 await setTimeout(3000);
 await clock.clearIndicator(clock.Indicators.UpperRight);

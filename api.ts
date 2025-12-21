@@ -57,7 +57,11 @@ class Awtrix {
     }
 
     async setIndicator(indicator: indicators.IndicatorPayload): Promise<void> {
-        await this.post('indicator' + indicator.position, { color: indicator.color });
+        await this.post('indicator' + indicator.position, {
+            color: indicator.color,
+            blink: indicator.blink,
+            fade: indicator.fade
+        });
     }
 
     async clearIndicator(indicator: indicators.Indicators): Promise<void> {
