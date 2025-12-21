@@ -24,8 +24,8 @@ await awtrix.notify({ text: 'Hello World!' }); // Send a notification
 Turn the device on or off.
 
 ```typescript
-await clock.power(true); // Turn on
-await clock.power(false); // Turn off
+await awtrix.power(true); // Turn on
+await awtrix.power(false); // Turn off
 ```
 
 #### reboot()
@@ -33,7 +33,7 @@ await clock.power(false); // Turn off
 Reboot the device.
 
 ```typescript
-await clock.reboot();
+await awtrix.reboot();
 ```
 
 #### sleep(time: number)
@@ -41,7 +41,7 @@ await clock.reboot();
 Put the device to sleep for a specified time (in seconds).
 
 ```typescript
-await clock.sleep(5); // Sleep for 5 seconds
+await awtrix.sleep(5); // Sleep for 5 seconds
 ```
 
 #### settings(settings: Settings)
@@ -49,7 +49,7 @@ await clock.sleep(5); // Sleep for 5 seconds
 Update device settings.
 
 ```typescript
-await clock.settings({
+await awtrix.settings({
   automaticAppSwitching: false,
   globalTextColor: [0, 255, 0],
   // ...other settings
@@ -61,7 +61,7 @@ await clock.settings({
 Resets the device settings back to default.
 
 ```typescript
-await clock.resetDefaultSettings();
+await awtrix.resetDefaultSettings();
 ```
 
 #### erase()
@@ -69,7 +69,7 @@ await clock.resetDefaultSettings();
 Factory resets the device. Does not modify WiFi settings.
 
 ```typescript
-await clock.erase();
+await awtrix.erase();
 ```
 
 #### screen()
@@ -77,7 +77,7 @@ await clock.erase();
 Get the current screen content.
 
 ```typescript
-const screen = await clock.screen();
+const screen = await awtrix.screen();
 ```
 
 #### stats()
@@ -85,7 +85,7 @@ const screen = await clock.screen();
 Retrieve device statistics.
 
 ```typescript
-console.log(await clock.stats());
+console.log(await awtrix.stats());
 ```
 
 #### effects()
@@ -93,7 +93,7 @@ console.log(await clock.stats());
 List available effects.
 
 ```typescript
-const effects = await clock.effects();
+const effects = await awtrix.effects();
 ```
 
 #### transitions()
@@ -101,7 +101,7 @@ const effects = await clock.effects();
 List available transitions.
 
 ```typescript
-const transitions = await clock.transitions();
+const transitions = await awtrix.transitions();
 ```
 
 #### loop()
@@ -109,7 +109,7 @@ const transitions = await clock.transitions();
 Get the app loop configuration.
 
 ```typescript
-console.log(await clock.loop());
+console.log(await awtrix.loop());
 ```
 
 #### playMelody(rtttl: string)
@@ -117,7 +117,7 @@ console.log(await clock.loop());
 Play a melody using RTTTL format.
 
 ```typescript
-await clock.playMelody('d=4,o=5,b=140:c6,e6,g6');
+await awtrix.playMelody('d=4,o=5,b=140:c6,e6,g6');
 ```
 
 #### playMelodyFile(name: string)
@@ -125,7 +125,7 @@ await clock.playMelody('d=4,o=5,b=140:c6,e6,g6');
 Play a melody file by name.
 
 ```typescript
-await clock.playMelodyFile('melody.mp3');
+await awtrix.playMelodyFile('melody.mp3');
 ```
 
 #### setIndicator(indicator: IndicatorPayload)
@@ -133,9 +133,9 @@ await clock.playMelodyFile('melody.mp3');
 Set an indicator LED.
 
 ```typescript
-await clock.setIndicator({
+await awtrix.setIndicator({
   color: [255, 0, 0],
-  position: clock.Indicators.UpperRight,
+  position: awtrix.Indicators.UpperRight,
   // blink: 500,
   // fade: 1000,
 });
@@ -146,7 +146,7 @@ await clock.setIndicator({
 Clear an indicator LED.
 
 ```typescript
-await clock.clearIndicator(clock.Indicators.UpperRight);
+await awtrix.clearIndicator(awtrix.Indicators.UpperRight);
 ```
 
 #### moodlight(setting: MoodlightColor | MoodlightKelvin)
@@ -154,7 +154,7 @@ await clock.clearIndicator(clock.Indicators.UpperRight);
 Set moodlight color or temperature.
 
 ```typescript
-await clock.moodlight({ r: 255, g: 255, b: 255 });
+await awtrix.moodlight({ r: 255, g: 255, b: 255 });
 ```
 
 #### clearMoodlight()
@@ -162,7 +162,7 @@ await clock.moodlight({ r: 255, g: 255, b: 255 });
 Turn off moodlight.
 
 ```typescript
-await clock.clearMoodlight();
+await awtrix.clearMoodlight();
 ```
 
 #### notify(notification: Interaction)
@@ -170,11 +170,11 @@ await clock.clearMoodlight();
 Send a notification.
 
 ```typescript
-await clock.notify({
+await awtrix.notify({
   text: 'Hello World!',
   icon: '3049',
-  pushIcon: clock.PushIcon.MoveOnce,
-  effect: clock.Effects.PlasmaCloud,
+  pushIcon: awtrix.PushIcon.MoveOnce,
+  effect: awtrix.Effects.PlasmaCloud,
   repeat: 5,
 });
 ```
@@ -184,7 +184,7 @@ await clock.notify({
 Dismiss the current notification.
 
 ```typescript
-await clock.dismissNotification();
+await awtrix.dismissNotification();
 ```
 
 #### app(name: string, app: Interaction)
@@ -192,12 +192,12 @@ await clock.dismissNotification();
 Send a custom app payload.
 
 ```typescript
-await clock.app('demoApp', {
+await awtrix.app('demoApp', {
   text: 'This is a custom app!',
   icon: '1000',
   repeat: 5,
   duration: 3000,
-  effect: clock.Effects.TwinklingStars,
+  effect: awtrix.Effects.TwinklingStars,
   scrollSpeed: 150,
 });
 ```
@@ -207,7 +207,7 @@ await clock.app('demoApp', {
 Launch an app by name.
 
 ```typescript
-await clock.launchApp('demoApp');
+await awtrix.launchApp('demoApp');
 ```
 
 #### nextApp(), previousApp()
@@ -215,9 +215,9 @@ await clock.launchApp('demoApp');
 Switch between apps.
 
 ```typescript
-await clock.nextApp();
+await awtrix.nextApp();
 await setTimeout(2000);
-await clock.previousApp();
+await awtrix.previousApp();
 ```
 
 #### Progress Bar Example
@@ -227,16 +227,16 @@ Display a progress bar using a custom app:
 ```typescript
 for (let i = 0; i <= 100; i++) {
   if (i % 5 === 0) {
-    await clock.app('Progress', {
+    await awtrix.app('Progress', {
       text: `${i}%`,
       progress: i,
       duration: 1,
     });
     if (i === 0) {
-      await clock.launchApp('Progress');
+      await awtrix.launchApp('Progress');
     }
     if (i === 100) {
-      await clock.app('Progress', {
+      await awtrix.app('Progress', {
         text: `Done!`,
         color: [0, 255, 0],
       });
