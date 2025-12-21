@@ -1,6 +1,7 @@
 import { setTimeout } from 'node:timers/promises';
 import './stats.d.ts';
 import * as interaction from './interaction.ts';
+import * as transitions from './transitions.ts';
 
 class Awtrix {
     #bootTime = 15 * 1000;
@@ -31,6 +32,10 @@ class Awtrix {
 
     async effects(): Promise<interaction.Effect[]> {
         return this.get('effects');
+    }
+
+    async transitions(): Promise<transitions.Transitions[]> {
+        return this.get('transitions');
     }
 
     async notify(notification: interaction.Interaction): Promise<void> {
