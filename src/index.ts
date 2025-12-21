@@ -1,5 +1,6 @@
 import { setTimeout } from 'node:timers/promises';
 import * as interaction from './interaction.js';
+import * as draw from './draw.js';
 import * as transitions from './transitions.js';
 import * as indicators from './indicators.js';
 import * as settings from './settings.js';
@@ -13,6 +14,7 @@ class Awtrix {
     Indicators = indicators.Indicator;
     Effects = interaction.Effect;
     PushIcon = interaction.PushIcon;
+    draw = draw;
 
     constructor(url: URL) {
         this.url = url.href + 'api';
@@ -134,7 +136,10 @@ class Awtrix {
     }
 
     async notify(notification: interaction.Interaction): Promise<void> {
-        await this.post('notify', notification);
+        await this.post('notify', {
+            ...notification,
+            draw: notification.draw?.map(item => draw.map(item)),
+        } as interaction.InteractionPayload);
     }
 
     async dismissNotification(): Promise<void> {

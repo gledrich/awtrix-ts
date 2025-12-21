@@ -92,3 +92,16 @@ for (let i = 0; i <= 100; i++) {
     await setTimeout(500);
   }
 }
+
+// Draw Pixels
+await clock.notify({
+  draw: [
+    new clock.draw.Pixel(0, 0, [255, 0, 0]),
+    new clock.draw.Line(0, 1, 15, 1, [0, 255, 0]),
+    new clock.draw.Rectangle(2, 2, 12, 6, [0, 0, 255]),
+    new clock.draw.FilledRectangle(3, 3, 10, 4, [255, 255, 0]),
+    new clock.draw.Circle(8, 1, 3, [0, 255, 255]),
+    new clock.draw.FilledCircle(8, 3, 2, [255, 0, 255]),
+    new clock.draw.Text(0, 1, 'AWTRIX', [255, 255, 255]),
+  ]
+});

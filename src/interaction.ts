@@ -1,5 +1,6 @@
+import * as draw from './draw.js';
 
-export interface Interaction {
+export interface InteractionPayload {
     text?: string; // The text to display
     textCase?: number; // Changes the Uppercase setting. 0=global setting, 1 = forces uppercase; 2 = shows as sent.
     topText?: boolean; // Draw the text on top.
@@ -27,7 +28,7 @@ export interface Interaction {
     progressC?: string | number[]; // The color of the progress bar.
     progressBC?: string | number[]; // The color of the progress bar background.
     pos?: number; // Defines the position of your custom page in the loop, starting at 0 for the first position. This will only apply with your first push. This function is experimental.
-    draw?: object[]; // Array of drawing instructions. Each object represents a drawing command. See the drawing instructions below.
+    draw?: DrawCommand[]; // Array of drawing instructions. Each object represents a drawing command. See the drawing instructions below.
     lifetime?: number; // Removes the custom app when there is no update after the given time in seconds.
     lifetimeMode?: number; // 0 = deletes the app, 1 = marks it as staled with a red rectangle around the app.
     stack?: boolean; // Defines if the notification will be stacked. false will immediately replace the current notification.
@@ -39,6 +40,17 @@ export interface Interaction {
     effectSettings?: Record<string, unknown>; // Changes color and speed of the effect.
     save?: boolean; // Saves your custom app into flash and reloads it after boot. Avoid this for custom apps with high update frequencies because the ESP's flash memory has limited write cycles.
     overlay?: string; // Sets an effect overlay (cannot be used with global overlays).
+}
+
+export interface Interaction extends Omit<InteractionPayload, 'draw'> {
+    draw?: Array<draw.Pixel
+        | draw.Line
+        | draw.Rectangle
+        | draw.FilledRectangle
+        | draw.Circle
+        | draw.FilledCircle
+        | draw.Text
+        | draw.Bitmap>;
 }
 
 const PushIcon = {
@@ -72,5 +84,15 @@ const Effect = {
 } as const;
 
 type Effect = typeof Effect[keyof typeof Effect];
+
+export type DrawCommand =
+    | { dp: [number, number, string | number[]]; } // Draw Pixel
+    | { dl: [number, number, number, number, string | number[]]; } // Draw Line
+    | { dr: [number, number, number, number, string | number[]]; } // Draw Rectangle
+    | { df: [number, number, number, number, string | number[]]; } // Draw Filled Rectangle
+    | { dc: [number, number, number, string | number[]]; } // Draw Circle
+    | { dfc: [number, number, number, string | number[]]; } // Draw Filled Circle
+    | { dt: [number, number, string, string | number[]]; } // Draw Text
+    | { db: [number, number, number, number, (string | number[])[]]; }; // Draw Bitmap
 
 export { PushIcon, Effect };
