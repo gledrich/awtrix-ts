@@ -29,24 +29,16 @@ class Awtrix {
         return this.get('stats');
     }
 
+    async effects(): Promise<interaction.Effect[]> {
+        return this.get('effects');
+    }
+
     async notify(notification: interaction.Interaction): Promise<void> {
-        await fetch(`${this.url}/notify`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(notification),
-        });
+        await this.post('notify', notification);
     }
 
     async createApp(name: string, app: interaction.Interaction): Promise<void> {
-        await fetch(`${this.url}/custom?name=${encodeURIComponent(name)}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(app),
-        });
+        await this.post(`app/${name}`, app);
     }
 
     async get(endpoint: string): Promise<any> {
@@ -55,7 +47,7 @@ class Awtrix {
         return data;
     }
 
-    async post(endpoint: string, data: Record<string, unknown>): Promise<void> {
+    async post(endpoint: string, data: Record<string, unknown> | interaction.Interaction): Promise<void> {
         await fetch(`${this.url}/${endpoint}`, {
             method: 'POST',
             headers: {
