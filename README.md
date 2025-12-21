@@ -154,7 +154,11 @@ await awtrix.clearIndicator(awtrix.Indicators.UpperRight);
 Set moodlight color or temperature.
 
 ```typescript
-await awtrix.moodlight({ r: 255, g: 255, b: 255 });
+await awtrix.moodlight({ brightness: 170, kelvin: 2300 });
+```
+
+```typescript
+await awtrix.moodlight({ brightness: 170, color: '#FF00FF' });
 ```
 
 #### clearMoodlight()
