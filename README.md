@@ -1,6 +1,6 @@
 # awtrix-ts [![npm version](https://badge.fury.io/js/awtrix-ts.svg)](https://badge.fury.io/js/awtrix-ts)
 
-TS wrapper for Awtrix API.
+TS wrapper for [Awtrix API](https://blueforcer.github.io/awtrix3/#/api).
 
 ## Awtrix API
 
