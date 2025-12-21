@@ -23,6 +23,13 @@ await clock.nextApp();
 await setTimeout(2000);
 await clock.previousApp();
 
+// Change settings
+await clock.settings({
+  automaticAppSwitching: false,
+  globalTextColor: [0, 255, 0],
+  // ...other settings
+});
+
 // Set/clear indicators
 await clock.setIndicator({
   color: [255, 0, 0],

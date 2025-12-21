@@ -2,6 +2,7 @@ import { setTimeout } from 'node:timers/promises';
 import * as interaction from './interaction.ts';
 import * as transitions from './transitions.ts';
 import * as indicators from './indicators.ts';
+import * as settings from './settings.ts';
 import './stats.d.ts';
 import './moodlight.d.ts';
 
@@ -26,6 +27,47 @@ class Awtrix {
             await this.post('sleep', { sleep: time }),
             await setTimeout((time * 1000) + this.#bootTime)
         ]);
+    }
+
+    async settings(settings: settings.Settings): Promise<void> {
+        await this.post('settings', {
+            ATIME: settings.appTime,
+            TEFF: settings.transitionEffect,
+            TSPEED: settings.transitionSpeed,
+            TCOL: settings.globalTextColor,
+            TMODE: settings.timeAppStyle,
+            CHCOL: settings.calendarHeaderColor,
+            CBCOL: settings.calendarBodyColor,
+            CTCOL: settings.calendarTextColor,
+            WD: settings.weekdayDisplay,
+            WDCA: settings.activeWeekdayColor,
+            WDCI: settings.inactiveWeekdayColor,
+            BRI: settings.matrixBrightness,
+            ABRI: settings.automaticBrightnessControl,
+            ATRANS: settings.automaticAppSwitching,
+            CCORRECTION: settings.colorCorrection,
+            CTEMP: settings.colorTemperature,
+            TFORMAT: settings.timeFormat,
+            DFORMAT: settings.dateFormat,
+            SOM: settings.startWeekOnMonday,
+            CEL: settings.celsiusTemperature,
+            BLOCKN: settings.blockNavigationKeys,
+            UPPERCASE: settings.uppercaseText,
+            TIME_COL: settings.timeAppTextColor,
+            DATE_COL: settings.dateAppTextColor,
+            TEMP_COL: settings.temperatureAppTextColor,
+            HUM_COL: settings.humidityAppTextColor,
+            BAT_COL: settings.batteryAppTextColor,
+            SSPEED: settings.scrollSpeedModification,
+            TIM: settings.enableTimeApp,
+            DAT: settings.enableDateApp,
+            HUM: settings.enableHumidityApp,
+            TEMP: settings.enableTemperatureApp,
+            BAT: settings.enableBatteryApp,
+            MATP: settings.matrixPower,
+            VOL: settings.volume,
+            OVERLAY: settings.globalEffectOverlay
+        } as settings.SettingsPayload);
     }
 
     async screen(): Promise<string> {
