@@ -1,4 +1,4 @@
-# awtrix-ts
+# awtrix-ts [![npm version](https://badge.fury.io/js/awtrix-ts.svg)](https://badge.fury.io/js/awtrix-ts)
 
 TS wrapper for Awtrix API.
 
