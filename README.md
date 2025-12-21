@@ -64,6 +64,14 @@ Resets the device settings back to default.
 await clock.resetDefaultSettings();
 ```
 
+#### erase()
+
+Factory resets the device. Does not modify WiFi settings.
+
+```typescript
+await clock.erase();
+```
+
 #### screen()
 
 Get the current screen content.

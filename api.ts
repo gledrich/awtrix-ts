@@ -81,6 +81,10 @@ class Awtrix {
         await this.post('resetSettings');
     }
 
+    async erase(): Promise<void> {
+        await this.post('erase');
+    }
+
     async screen(): Promise<string> {
         return this.get('screen');
     }
