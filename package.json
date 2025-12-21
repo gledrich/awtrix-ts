@@ -1,0 +1,13 @@
+{
+  "name": "clock-sdk",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "devDependencies": {
+    "eslint": "^9.39.2",
+    "eslint-config": "github:7digital/eslint-config"
+  },
+  "dependencies": {
+    "@types/node": "^25.0.3"
+  }
+}
