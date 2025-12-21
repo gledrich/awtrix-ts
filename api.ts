@@ -2,6 +2,7 @@ import { setTimeout } from 'node:timers/promises';
 import './stats.d.ts';
 import * as interaction from './interaction.ts';
 import * as transitions from './transitions.ts';
+import * as indicators from './indicators.ts';
 
 class Awtrix {
     #bootTime = 15 * 1000;
@@ -48,6 +49,14 @@ class Awtrix {
 
     async playMelodyFile(name: string): Promise<void> {
         await this.post('sound', { sound: name });
+    }
+
+    async setIndicator(indicator: indicators.IndicatorPayload): Promise<void> {
+        await this.post('indicator' + indicator.position, { color: indicator.color });
+    }
+
+    async clearIndicator(indicator: indicators.Indicators): Promise<void> {
+        await this.post('indicator' + indicator);
     }
 
     async moodlight(setting: MoodlightColor | MoodlightKelvin): Promise<void> {
