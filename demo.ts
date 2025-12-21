@@ -37,7 +37,10 @@ await clock.notify({
   repeat: 5
 });
 
-await setTimeout(20000);
+await setTimeout(10000);
+
+// Dismiss a notification
+await clock.dismissNotification();
 
 // Create/update a custom app
 await clock.app('demoApp', {

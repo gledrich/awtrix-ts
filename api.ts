@@ -80,6 +80,10 @@ class Awtrix {
         await this.post('notify', notification);
     }
 
+    async dismissNotification(): Promise<void> {
+        await this.post('notify/dismiss');
+    }
+
     async app(name: string, app: interaction.Interaction): Promise<void> {
         await this.post(`custom?name=${name}`, app);
     }
