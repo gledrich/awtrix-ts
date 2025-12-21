@@ -42,6 +42,14 @@ class Awtrix {
         return this.get('loop');
     }
 
+    async playMelody(rtttl: string): Promise<void> {
+        await this.post('rtttl', { rtttl });
+    }
+
+    async playMelodyFile(name: string): Promise<void> {
+        await this.post('sound', { sound: name });
+    }
+
     async notify(notification: interaction.Interaction): Promise<void> {
         await this.post('notify', notification);
     }
