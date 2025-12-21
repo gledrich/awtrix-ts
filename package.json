@@ -2,6 +2,10 @@
   "name": "awtrix-ts",
   "version": "1.0.0",
   "description": "TypeScript API for Awtrix LED Matrix Display",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gledrich/awtrix-ts.git"
+  },
   "main": "index.js",
   "type": "module",
   "devDependencies": {
