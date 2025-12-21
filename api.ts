@@ -80,6 +80,10 @@ class Awtrix {
         await this.post(`custom?name=${name}`, app);
     }
 
+    async launchApp(name: string): Promise<void> {
+        await this.post('switch', { name });
+    }
+
     async get(endpoint: string): Promise<any> {
         const response = await fetch(`${this.url}/${endpoint}`);
         const data: any = await response.json();

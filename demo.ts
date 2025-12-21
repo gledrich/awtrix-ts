@@ -58,3 +58,6 @@ await clock.createApp('demoApp', {
   effect: clock.Effects.TwinklingStars,
   scrollSpeed: 150
 });
+
+// Launch the custom app
+await clock.launchApp('demoApp');
