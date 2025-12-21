@@ -29,6 +29,13 @@ class Awtrix {
         ]);
     }
 
+    async reboot(): Promise<void> {
+        await Promise.all([
+            await this.post('reboot'),
+            await setTimeout(this.#bootTime)
+        ]);
+    }
+
     async settings(settings: settings.Settings): Promise<void> {
         await this.post('settings', {
             ATIME: settings.appTime,

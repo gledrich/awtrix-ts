@@ -28,6 +28,14 @@ await clock.power(true); // Turn on
 await clock.power(false); // Turn off
 ```
 
+#### reboot()
+
+Reboot the device.
+
+```typescript
+await clock.reboot();
+```
+
 #### sleep(time: number)
 
 Put the device to sleep for a specified time (in seconds).
