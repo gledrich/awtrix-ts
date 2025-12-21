@@ -38,6 +38,10 @@ class Awtrix {
         return this.get('transitions');
     }
 
+    async loop(): Promise<{ [app: string]: number; }> {
+        return this.get('loop');
+    }
+
     async notify(notification: interaction.Interaction): Promise<void> {
         await this.post('notify', notification);
     }
