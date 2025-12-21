@@ -1,6 +1,7 @@
 {
-  "name": "clock-sdk",
+  "name": "awtrix-ts",
   "version": "1.0.0",
+  "description": "TypeScript API for Awtrix LED Matrix Display",
   "main": "index.js",
   "type": "module",
   "devDependencies": {
