@@ -7,6 +7,10 @@ import * as indicators from './indicators.ts';
 class Awtrix {
     #bootTime = 15 * 1000;
     url: string;
+    Transitions = transitions.Transition;
+    Indicators = indicators.Indicator;
+    Effects = interaction.Effect;
+    PushIcon = interaction.PushIcon;
 
     constructor(url: URL) {
         this.url = url.href + 'api';

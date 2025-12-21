@@ -1,58 +1,60 @@
 import { setTimeout } from 'node:timers/promises';
 import { Awtrix } from './api.ts';
-import { Effect, PushIcon } from './interaction.ts';
 
 const clockUrl = 'http://SOME_IP_ADDRESS'; // Replace with your Awtrix clock IP address
 
 const clock = new Awtrix(new URL(clockUrl));
 
-const stats = await clock.stats();
-console.log(stats);
+// Get status
+console.log(await clock.stats());
 
-const demoPower = async () => {
-  await clock.power(false);
-  await setTimeout(2000);
-  await clock.power(true);
+// Get app loop
+console.log(await clock.loop());
 
-  await setTimeout(2000);
-  await clock.sleep(5);
-};
+// Power on/off
+await clock.power(true);
+await clock.power(false);
 
-const demoNotify = async () => {
-  await clock.notify({
-    text: 'Hello World!',
-    icon: '3049',
-    pushIcon: PushIcon.MoveOnce,
-    effect: Effect.PlasmaCloud,
-    repeat: 5
-  });
-};
+// Hibernate
+await clock.sleep(5);
 
-const demoProgress = async () => {
-  for (let i = 0; i <= 100; i++) {
-    if (i % 5 === 0) {
-      await clock.notify({
-        text: `${i}%`,
-        progress: i,
-        duration: 1
-      });
-      await setTimeout(500);
-    }
+// Set/clear indicators
+await clock.setIndicator({
+  color: [255, 0, 0],
+  position: clock.Indicators.UpperRight
+});
+await setTimeout(3000);
+await clock.clearIndicator(clock.Indicators.UpperRight);
+
+// Send a notification
+await clock.notify({
+  text: 'Hello World!',
+  icon: '3049',
+  pushIcon: clock.PushIcon.MoveOnce,
+  effect: clock.Effects.PlasmaCloud,
+  repeat: 5
+});
+
+await setTimeout(20000);
+
+// Display progress bar
+for (let i = 0; i <= 100; i++) {
+  if (i % 5 === 0) {
+    await clock.notify({
+      text: `${i}%`,
+      progress: i,
+      duration: 1
+    });
+    await setTimeout(500);
   }
-};
+}
 
-const createDemoApp = async () => {
-  await clock.createApp('demoApp', {
-    text: 'This is a custom app!',
-    icon: '1000',
-    repeat: 5,
-    duration: 3000,
-    effect: Effect.TwinklingStars,
-    scrollSpeed: 150
-  });
-};
-
-// await demoPower();
-await demoNotify();
-// await demoProgress();
-// createDemoApp();
+// Create a custom app
+await clock.createApp('demoApp', {
+  text: 'This is a custom app!',
+  icon: '1000',
+  repeat: 5,
+  duration: 3000,
+  effect: clock.Effects.TwinklingStars,
+  scrollSpeed: 150
+});
