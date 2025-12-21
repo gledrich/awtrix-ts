@@ -63,4 +63,4 @@ class Awtrix {
     }
 }
 
-export { Awtrix as Awtrix };
+export { Awtrix };
