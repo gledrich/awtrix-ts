@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/gledrich/awtrix-ts.git"
   },
-  "main": "index.js",
+  "main": "api.ts",
   "type": "module",
   "devDependencies": {
     "eslint": "^9.39.2",
