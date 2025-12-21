@@ -77,7 +77,7 @@ class Awtrix {
     }
 
     async createApp(name: string, app: interaction.Interaction): Promise<void> {
-        await this.post(`app/${name}`, app);
+        await this.post(`custom?name=${name}`, app);
     }
 
     async get(endpoint: string): Promise<any> {
