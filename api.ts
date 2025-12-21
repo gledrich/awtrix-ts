@@ -50,6 +50,14 @@ class Awtrix {
         await this.post('sound', { sound: name });
     }
 
+    async moodlight(setting: MoodlightColor | MoodlightKelvin): Promise<void> {
+        await this.post('moodlight', setting);
+    }
+
+    async clearMoodlight(): Promise<void> {
+        await this.post('moodlight');
+    }
+
     async notify(notification: interaction.Interaction): Promise<void> {
         await this.post('notify', notification);
     }
@@ -64,15 +72,25 @@ class Awtrix {
         return data;
     }
 
-    async post(endpoint: string, data: Record<string, unknown> | interaction.Interaction): Promise<void> {
+    async post(endpoint: string, data?: Record<string, unknown> | interaction.Interaction | MoodlightColor | MoodlightKelvin): Promise<void> {
         await fetch(`${this.url}/${endpoint}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(data),
+            ...(data ? { body: JSON.stringify(data) } : {}),
         });
     }
+}
+
+interface MoodlightKelvin {
+    brightness: number;
+    kelvin: number;
+}
+
+interface MoodlightColor {
+    brightness: number;
+    color: string;
 }
 
 export { Awtrix };
