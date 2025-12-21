@@ -22,7 +22,7 @@ class Awtrix {
         ]);
     }
 
-    async getScreen(): Promise<string> {
+    async screen(): Promise<string> {
         return this.get('screen');
     }
 
