@@ -92,6 +92,14 @@ class Awtrix {
         await this.post('switch', { name });
     }
 
+    async nextApp(): Promise<void> {
+        await this.post('nextapp');
+    }
+
+    async previousApp(): Promise<void> {
+        await this.post('previousapp');
+    }
+
     async get(endpoint: string): Promise<any> {
         const response = await fetch(`${this.url}/${endpoint}`);
         const data: any = await response.json();

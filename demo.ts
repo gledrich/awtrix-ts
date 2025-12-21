@@ -18,6 +18,11 @@ await clock.power(false);
 // Hibernate
 await clock.sleep(5);
 
+// Switch apps
+await clock.nextApp();
+await setTimeout(2000);
+await clock.previousApp();
+
 // Set/clear indicators
 await clock.setIndicator({
   color: [255, 0, 0],
