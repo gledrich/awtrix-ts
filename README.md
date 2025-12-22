@@ -6,6 +6,12 @@ TS wrapper for [Awtrix API](https://blueforcer.github.io/awtrix3/#/api).
 
 The `Awtrix` class provides a TypeScript interface for interacting with the Awtrix device API. It supports device control, settings management, notifications, app switching, indicators, moodlight, and more.
 
+## Installation
+
+```bash
+npm i --save awtrix-ts
+```
+
 ### Usage
 
 ```typescript
