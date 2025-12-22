@@ -167,19 +167,28 @@ class Awtrix {
     }
 
     async get(endpoint: string): Promise<any> {
-        const response = await fetch(`${this.url}/${endpoint}`);
-        const data: any = await response.json();
+        const res = await fetch(`${this.url}/${endpoint}`);
+
+        if (!res.ok) {
+            throw new Error(`Failed when calling ${endpoint}: ${res.status}`);
+        }
+
+        const data: any = await res.json();
         return data;
     }
 
     async post(endpoint: string, data?: object): Promise<void> {
-        await fetch(`${this.url}/${endpoint}`, {
+        const res = await fetch(`${this.url}/${endpoint}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             ...(data ? { body: JSON.stringify(data) } : {}),
         });
+
+        if (!res.ok) {
+            throw new Error(`Failed when calling ${endpoint}: ${res.status}`);
+        }
     }
 }
 
