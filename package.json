@@ -41,5 +41,7 @@
     "iot",
     "pixel-clock",
     "pixel-display"
-  ]
+  ],
+  "license": "MIT",
+  "author": "gledrich"
 }
