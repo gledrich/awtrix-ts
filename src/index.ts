@@ -162,6 +162,10 @@ class Awtrix {
         await this.post('previousapp');
     }
 
+    async deleteApp(name: string): Promise<void> {
+        await this.post(`custom?name=${name}`);
+    }
+
     async get(endpoint: string): Promise<any> {
         const response = await fetch(`${this.url}/${endpoint}`);
         const data: any = await response.json();

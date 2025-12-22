@@ -224,6 +224,14 @@ await setTimeout(2000);
 await awtrix.previousApp();
 ```
 
+#### deleteApp(name: string)
+
+Delete a custom app.
+
+```typescript
+await clock.deleteApp('myApp');
+```
+
 #### Progress Bar Example
 
 Display a progress bar using a custom app:
