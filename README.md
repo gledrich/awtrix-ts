@@ -255,7 +255,7 @@ for (let i = 0; i <= 100; i++) {
     }
     if (i === 100) {
       await awtrix.app('Progress', {
-        text: `Done!`,
+        text: 'Done!',
         color: [0, 255, 0],
       });
     }

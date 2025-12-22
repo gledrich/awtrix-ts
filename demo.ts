@@ -84,7 +84,7 @@ for (let i = 0; i <= 100; i++) {
 
     if (i === 100) {
       await clock.app('Progress', {
-        text: `Done!`,
+        text: 'Done!',
         color: [0, 255, 0],
       });
     }
