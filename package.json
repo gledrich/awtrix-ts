@@ -27,5 +27,19 @@
     "eslint": "^9.39.2",
     "eslint-config": "github:7digital/eslint-config",
     "typescript": "^5.9.3"
-  }
+  },
+  "keywords": [
+    "awtrix",
+    "led",
+    "matrix",
+    "api",
+    "typescript",
+    "clock",
+    "ulanzi",
+    "tc001",
+    "smart display",
+    "iot",
+    "pixel-clock",
+    "pixel-display"
+  ]
 }
